@@ -123,14 +123,10 @@ duplicate signals a client bug or a double submission you want surfaced,
 not silently absorbed:
 
 ```ts
-app.post(
-    '/forms/contact',
-    guard.middleware({ onDuplicate: 'reject' }),
-    async (req, res) => {
-        await saveSubmission(req.body);
-        res.status(201).json({ ok: true });
-    },
-);
+app.post('/forms/contact', guard.middleware({ onDuplicate: 'reject' }), async (req, res) => {
+    await saveSubmission(req.body);
+    res.status(201).json({ ok: true });
+});
 
 // First call  -> 201 { ok: true }          (handler runs, response cached)
 // Duplicate   -> 409 duplicate_request     (handler skipped, nothing replayed)
@@ -153,13 +149,13 @@ app.post('/orders', guard.middleware(), createOrderHandler);
 
 ## Response codes
 
-| Situation                                                    | Status | Body `error`               |
-| ------------------------------------------------------------ | ------ | -------------------------- |
-| Duplicate of a completed request                              | cached | replayed response          |
-| Duplicate of a completed request (`onDuplicate: 'reject'`)    | 409    | `duplicate_request`        |
-| Duplicate in flight                                           | 409    | `request_in_progress`      |
-| Key reused with a different payload                           | 422    | `idempotency_key_reuse`    |
-| Header required (`mode: 'header'`) but absent                 | 400    | `idempotency_key_required` |
+| Situation                                                  | Status | Body `error`               |
+| ---------------------------------------------------------- | ------ | -------------------------- |
+| Duplicate of a completed request                           | cached | replayed response          |
+| Duplicate of a completed request (`onDuplicate: 'reject'`) | 409    | `duplicate_request`        |
+| Duplicate in flight                                        | 409    | `request_in_progress`      |
+| Key reused with a different payload                        | 422    | `idempotency_key_reuse`    |
+| Header required (`mode: 'header'`) but absent              | 400    | `idempotency_key_required` |
 
 Only `2xx` responses are cached by default (override with `isCacheable`), so
 errors are returned to the client but never replayed.
