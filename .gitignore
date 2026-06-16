@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.tsbuildinfo
+.env
+.env.*
+
+# Local Claude Code config (machine-specific paths & permissions)
+.claude/

@@ -1,0 +1,95 @@
+{
+    "name": "idemguard",
+    "version": "0.2.0",
+    "description": "Framework-agnostic idempotency guard that prevents duplicate execution of operations in distributed systems (payments, webhooks, jobs, queues).",
+    "type": "module",
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "import": {
+                "types": "./dist/index.d.ts",
+                "default": "./dist/index.js"
+            },
+            "require": {
+                "types": "./dist/index.d.cts",
+                "default": "./dist/index.cjs"
+            }
+        },
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "LICENSE"
+    ],
+    "sideEffects": false,
+    "engines": {
+        "node": ">=22"
+    },
+    "packageManager": "pnpm@10.33.0",
+    "scripts": {
+        "build": "tsup",
+        "dev": "tsup --watch",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "test:coverage": "vitest run --coverage",
+        "bench": "vitest bench --run",
+        "clean": "rimraf dist",
+        "prepublishOnly": "pnpm run clean && pnpm run typecheck && pnpm run lint && pnpm run test && pnpm run build"
+    },
+    "keywords": [
+        "idempotency",
+        "idempotent",
+        "deduplication",
+        "exactly-once",
+        "payments",
+        "webhooks",
+        "distributed-systems",
+        "queue",
+        "typescript"
+    ],
+    "author": "Darshan Pansuriya",
+    "license": "MIT",
+    "pnpm": {
+        "onlyBuiltDependencies": [
+            "esbuild"
+        ]
+    },
+    "dependencies": {
+        "safe-stable-stringify": "^2.5.0"
+    },
+    "peerDependencies": {
+        "ioredis": ">=5",
+        "mongodb": ">=6"
+    },
+    "peerDependenciesMeta": {
+        "ioredis": {
+            "optional": true
+        },
+        "mongodb": {
+            "optional": true
+        }
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.18.0",
+        "@types/node": "^22.10.7",
+        "@vitest/coverage-v8": "^3.0.5",
+        "eslint": "^9.18.0",
+        "eslint-config-prettier": "^9.1.0",
+        "ioredis": "^5.4.2",
+        "mongodb": "^6.12.0",
+        "prettier": "^3.4.2",
+        "rimraf": "^6.0.1",
+        "tsup": "^8.3.6",
+        "typescript": "^5.7.3",
+        "typescript-eslint": "^8.20.0",
+        "vitest": "^3.0.5"
+    }
+}
